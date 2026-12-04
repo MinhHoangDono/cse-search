@@ -6,38 +6,14 @@
   <title>Search</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tabs button { padding: 8px 16px; border: 1px solid #999; background: #f4f4f4; cursor: pointer; }
-    .tabs button[aria-selected="true"] { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+    .cols { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
   </style>
-  <script>
-    function showTab(name) {
-      document.querySelectorAll('.panel').forEach(p => { p.hidden = p.dataset.panel !== name; });
-      document.querySelectorAll('.tabs button').forEach(b => { b.setAttribute('aria-selected', String(b.dataset.tab === name)); });
-    }
-    // Must be defined before cse.js loads. Switch to the Results tab when a search starts.
-    window.__gcse = {
-      searchCallbacks: {
-        web: {
-          starting: function () { showTab('results'); }
-        }
-      }
-    };
-  </script>
 </head>
 <body>
-  <nav class="tabs">
-    <button type="button" data-tab="search" aria-selected="true" onclick="showTab('search')">Search</button>
-    <button type="button" data-tab="results" aria-selected="false" onclick="showTab('results')">Results</button>
-  </nav>
-
-  <section class="panel" data-panel="search">
-    <div class="gcse-searchbox"></div>
-  </section>
-  <section class="panel" data-panel="results" hidden>
-    <div class="gcse-searchresults" data-linkTarget="_blank"></div>
-  </section>
-
   <script async src="https://cse.google.com/cse.js?cx=67694af2dc4fa4008"></script>
+  <div class="cols">
+    <div class="gcse-searchbox"></div>
+    <div class="gcse-searchresults"></div>
+  </div>
 </body>
 </html>
